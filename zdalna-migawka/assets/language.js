@@ -27,3 +27,26 @@ if (document.documentElement.lang === 'en' && !location.pathname.endsWith('index
   const cel = opcje.find(a => a.hreflang === (wybor || domyslny))
   if (cel && cel.hreflang !== 'en') location.replace(cel.href + location.hash)
 }
+
+
+// Ten sam zapis motywu działa na stronie głównej i w dokumentacji.
+const kluczMotywu = 'belina-motyw'
+const suwakMotywu = document.createElement('label')
+suwakMotywu.className = 'suwak'
+const poPolsku = document.documentElement.lang === 'pl'
+suwakMotywu.innerHTML = poPolsku
+  ? '<span data-lewa>Granat</span><input type="checkbox" role="switch" aria-label="Biały motyw"><span data-prawa>Biel</span>'
+  : '<span aria-hidden="true" data-lewa>☾</span><input type="checkbox" role="switch" aria-label="Light theme"><span aria-hidden="true" data-prawa>☀</span>'
+menu.before(suwakMotywu)
+const poleMotywu = suwakMotywu.querySelector('input')
+function ustawMotyw(bialy) {
+  poleMotywu.checked = bialy
+  document.documentElement.dataset.motyw = bialy ? 'bialy' : 'granat'
+}
+let zapisanyMotyw
+try { zapisanyMotyw = localStorage.getItem(kluczMotywu) } catch {}
+ustawMotyw(zapisanyMotyw === 'bialy')
+poleMotywu.addEventListener('change', () => {
+  ustawMotyw(poleMotywu.checked)
+  try { localStorage.setItem(kluczMotywu, document.documentElement.dataset.motyw) } catch {}
+})
