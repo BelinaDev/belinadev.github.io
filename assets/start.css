@@ -63,13 +63,13 @@ footer .wrap { min-height: 78px; justify-content: space-between; font-size: 16px
 footer a { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 750px) {
   #projekty { grid-template-columns: repeat(2, 1fr); }
-  header .wrap, footer .wrap { gap: 8px; padding-block: 14px; }
+  header .wrap, footer .wrap { row-gap: 8px; padding-block: 14px; }
   p { font-size: 19px; }
 }
 @media (max-width: 520px) {
   #projekty { grid-template-columns: 1fr; }
   #projekty > * { min-height: 92px; padding: 14px 20px; }
-  header .wrap { column-gap: 12px; }
+  header .wrap { column-gap: 20px; }
   main { padding-block: 24px; }
 }
 
@@ -98,8 +98,8 @@ h1 { position: relative; }
   appearance: none;
   display: flex;
   align-items: center;
-  width: 36px;
-  height: 22px;
+  width: 40px;
+  height: 26px;
   margin: 0;
   padding: 3px;
   border: 1px solid currentColor;
@@ -109,8 +109,8 @@ h1 { position: relative; }
 }
 .suwak input::before {
   content: "";
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: currentColor;
 }
@@ -118,3 +118,10 @@ h1 { position: relative; }
 .suwak input:focus-visible { outline-offset: 3px; }
 .suwak:has(input:not(:checked)) [data-lewa],
 .suwak:has(input:checked) [data-prawa] { text-decoration: underline; }
+
+/* Symbole tekstowe o takim samym rozmiarze i wyrównaniu. */
+.ikona-motywu {
+  width: 16px;
+  font: 16px/26px "Segoe UI Symbol", sans-serif;
+  text-align: center;
+}

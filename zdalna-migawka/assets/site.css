@@ -45,6 +45,7 @@ header {
   min-height: 104px;
   padding-block: 12px;
   direction: ltr;
+  column-gap: 24px;
 }
 footer { min-height: 78px; justify-content: space-between; padding-block: 14px; font-size: 16px; }
 footer br { display: none; }
@@ -109,11 +110,12 @@ pre { font: 14px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-w
 .cards a { padding: 24px; }
 .lang { order: 2; max-width: 100%; }
 [dir="rtl"] .lang { direction: rtl; }
+.lang summary { min-height: 26px; line-height: 26px; font-size: 15px; }
 .lang[open] { width: 100%; }
 .lang div { margin-block-start: 1em; max-height: 50vh; overflow: auto; padding: 8px; }
 .lang a { display: block; padding: 6px; background: var(--kafel); }
 @media (max-width: 520px) {
-  header { gap: 8px; }
+  header { gap: 8px 20px; }
   nav a { font-size: .85rem; padding: .45em .6em; }
   main { padding-block: 24px 32px; }
   ol { padding-inline-start: 1.4em; }
@@ -136,8 +138,8 @@ pre { font: 14px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-w
   appearance: none;
   display: flex;
   align-items: center;
-  width: 36px;
-  height: 22px;
+  width: 40px;
+  height: 26px;
   margin: 0;
   padding: 3px;
   border: 1px solid currentColor;
@@ -147,8 +149,8 @@ pre { font: 14px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-w
 }
 .suwak input::before {
   content: "";
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: currentColor;
 }
@@ -156,3 +158,10 @@ pre { font: 14px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-w
 .suwak input:focus-visible { outline-offset: 3px; }
 .suwak:has(input:not(:checked)) [data-lewa],
 .suwak:has(input:checked) [data-prawa] { text-decoration: underline; }
+
+/* Symbole tekstowe o takim samym rozmiarze i wyrównaniu. */
+.ikona-motywu {
+  width: 16px;
+  font: 16px/26px "Segoe UI Symbol", sans-serif;
+  text-align: center;
+}

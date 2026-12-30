@@ -11,8 +11,6 @@ const klucz = 'belina-jezyk'
 function wyswietl(jezyk) {
   const en = jezyk === 'en'
   document.documentElement.lang = jezyk
-  document.querySelector('#granat').textContent = en ? 'Navy' : 'Granat'
-  document.querySelector('#biel').textContent = en ? 'White' : 'Biel'
   document.title = 'Belina-Dev · ' + (en ? 'Projects' : 'Projekty')
   document.querySelector('h2').textContent = en ? 'Projects' : 'Projekty'
   document.querySelector('#opis').textContent = en

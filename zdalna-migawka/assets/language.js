@@ -34,11 +34,12 @@ const kluczMotywu = 'belina-motyw'
 const suwakMotywu = document.createElement('label')
 suwakMotywu.className = 'suwak'
 const poPolsku = document.documentElement.lang === 'pl'
-suwakMotywu.innerHTML = poPolsku
-  ? '<span data-lewa>Granat</span><input type="checkbox" role="switch" aria-label="Biały motyw"><span data-prawa>Biel</span>'
-  : '<span aria-hidden="true" data-lewa>☾</span><input type="checkbox" role="switch" aria-label="Light theme"><span aria-hidden="true" data-prawa>☀</span>'
+suwakMotywu.innerHTML = '<span class="ikona-motywu" aria-hidden="true" data-lewa>&#9790;&#65038;</span>' +
+  '<input type="checkbox" role="switch">' +
+  '<span class="ikona-motywu" aria-hidden="true" data-prawa>&#9728;&#65038;</span>'
 menu.before(suwakMotywu)
 const poleMotywu = suwakMotywu.querySelector('input')
+poleMotywu.setAttribute('aria-label', poPolsku ? 'Biały motyw' : 'Light theme')
 function ustawMotyw(bialy) {
   poleMotywu.checked = bialy
   document.documentElement.dataset.motyw = bialy ? 'bialy' : 'granat'
