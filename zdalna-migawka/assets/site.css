@@ -165,3 +165,9 @@ pre { font: 14px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-w
   font: 16px/26px "Segoe UI Symbol", sans-serif;
   text-align: center;
 }
+
+/* Karty produktów i zrzuty ekranów. */
+.baner { display: block; width: min(100%, 720px); margin-block: 20px; }
+.galeria { display: flex; gap: 16px; overflow-x: auto; padding-block: 12px; }
+.galeria img { display: block; width: min(60vw, 208px); height: auto; }
+.opis-sklepowy { white-space: pre-line; }

@@ -2,7 +2,7 @@
 const projekty = [
   { nazwa: 'Zdalna Migawka', en: 'Remote Shutter', adres: 'zdalna-migawka/' },
   { nazwa: 'WiZ Bridge' },
-  { nazwa: 'ExodusGate' },
+  { nazwa: 'ExodusGate', adres: 'exodusgate-mobile/' },
   { nazwa: 'Boostica' },
   { nazwa: 'Intercipere' }
 ]
@@ -20,8 +20,8 @@ function wyswietl(jezyk) {
   suwakJezyka.checked = en
   document.querySelector('#projekty').replaceChildren(...projekty.map(p => {
     const kafel = document.createElement(p.adres ? 'a' : 'article')
-    if (p.adres) kafel.href = p.adres + (en ? 'index.html' : 'languages/pl/index.html')
-    const stan = p.adres ? (en ? 'Documentation' : 'Dokumentacja') : (en ? 'In development' : 'W przygotowaniu')
+    if (p.adres) kafel.href = p.adres + (p.adres === 'exodusgate-mobile/' ? jezyk + '/index.html' : en ? 'index.html' : 'languages/pl/index.html')
+    const stan = p.adres ? (en ? 'About the app' : 'O aplikacji') : (en ? 'In development' : 'W przygotowaniu')
     kafel.innerHTML = `<h3>${en && p.en || p.nazwa}</h3><small>${stan}</small>`
     return kafel
   }))
